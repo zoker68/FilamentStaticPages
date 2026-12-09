@@ -1,6 +1,10 @@
 # Changelog
 
-## 2.10.0 — 2026-11-27
+## 2.10.1 — 2026-12-09
+
+### Fixed
+
+- **A menu linking to pages of different sites could not be saved** with `zoker/filament-multisite` 2.6 (or `lara-zeus/spatie-translatable` 2.2+), which validate every opened language and the base one with the current site switched to a site of that language. The options of the page picker in a link (menus, the Breadcrumbs block) were read once, for the site the form was built on, so the links of the other language always failed and the form jumped between the languages. They are now read when needed, for the current site.
 
 ### Upgrading
 

@@ -34,7 +34,7 @@ class FilamentUrlSchema
                 ->schema([
                     Select::make('page')
                         ->label('Page')
-                        ->options(Page::whereNotNull('url')->pluck('name', 'url')->toArray()),
+                        ->options(fn (): array => Page::whereNotNull('url')->pluck('name', 'url')->toArray()),
                 ]),
 
             Block::make('route')
