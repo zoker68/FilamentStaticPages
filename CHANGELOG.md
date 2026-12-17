@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.10.2 — 2026-12-17
+
+### Fixed
+
+- **A server error instead of the page or a 404 when the home pages were the only published pages.** The home page has no url, and the `{page}` route took the published urls with it: `whereIn('page', [null])` became an empty requirement, and the router threw `Routing requirement for "page" cannot be empty` as soon as a request reached that route. `/`, a language without a prefix and any unknown address got a 500 instead of the page or a 404. The `{page}` route now takes only the non-empty urls and is not registered when there are none. The `index` route is unchanged.
+
 ## 2.10.1 — 2026-12-09
 
 ### Fixed

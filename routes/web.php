@@ -6,20 +6,22 @@ use Zoker\FilamentStaticPages\Models\Page;
 
 Route::middleware(['web'])->group(function () {
     $allowedUrls = Page::getAllowedUrls();
-    //    dd($allowedUrls);
-    Route::multisite(function () use ($allowedUrls) {
+    // The home page has no url: in whereIn() it compiles to an empty requirement, which fails every request reaching {page}.
+    $pageUrls = array_values(array_filter($allowedUrls, fn (?string $url): bool => filled($url)));
+
+    Route::multisite(function () use ($allowedUrls, $pageUrls) {
         if (in_array(null, $allowedUrls)) {
             Route::get('/', PageController::class)->name('index');
         }
 
-        if (filled($allowedUrls)) {
+        if (filled($pageUrls)) {
             Route::middleware(config('fsp.middlewares'))
                 ->prefix(config('fsp.route_prefix'))
                 ->name('fsp.')
-                ->group(function () use ($allowedUrls) {
+                ->group(function () use ($pageUrls) {
                     Route::get('{page}', PageController::class)
                         ->name('page')
-                        ->whereIn('page', $allowedUrls);
+                        ->whereIn('page', $pageUrls);
                 });
         }
     });
